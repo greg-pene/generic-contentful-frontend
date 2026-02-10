@@ -10,7 +10,9 @@ import {
   getHeroQuotePlainText,
   getHeroImageUrl,
 } from "@/lib/contentful";
+import { ArticleCardMedia } from "@/components/ArticleCardMedia";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { isCloudinaryVideoUrl } from "@/lib/responsive-image";
 
 const CLOUDINARY_LOGO_URL =
   "https://upload.wikimedia.org/wikipedia/commons/b/b0/Cloudinary_logo_blue_0720_2x.png";
@@ -124,20 +126,13 @@ export default async function Home() {
                 {entries.map((entry) => {
                   const title = getEntryTitle(entry);
                   const excerpt = getEntryBodyExcerpt(entry);
-                  const imageUrl = getEntryCloudinaryImageUrl(entry);
+                  const mediaUrl = getEntryCloudinaryImageUrl(entry);
+                  const isVideo = mediaUrl ? isCloudinaryVideoUrl(mediaUrl) : false;
                   return (
                     <li key={entry.sys.id}>
                       <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
-                        {imageUrl ? (
-                          <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
-                            <ResponsiveImage
-                              src={imageUrl}
-                              alt=""
-                              fill
-                              className="object-cover transition-transform duration-300 group-hover:scale-105"
-                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            />
-                          </div>
+                        {mediaUrl ? (
+                          <ArticleCardMedia url={mediaUrl} isVideo={isVideo} />
                         ) : (
                           <div className="aspect-video w-full bg-gradient-to-br from-blue-50 to-slate-100" />
                         )}
