@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Contentful MCP
 
-## Getting Started
+Minimal Next.js project connected to **Contentful** via the Contentful MCP in Cursor.
 
-First, run the development server:
+## Contentful MCP (Cursor)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+This project includes a Cursor MCP config that connects to the official Contentful MCP server:
+
+- **Config:** `.cursor/mcp.json` → `contentful` with URL `https://mcp.contentful.com/mcp`
+- **Auth:** OAuth. When you first use a Contentful tool in Cursor, you’ll be asked to sign in to Contentful and choose spaces/environments.
+
+In Cursor you can ask the AI to use Contentful (e.g. “List my Contentful spaces”, “Get content types”) and it will use the MCP after you complete sign-in.
+
+## Optional: Delivery API (app runtime)
+
+To have the app itself call Contentful (e.g. the home page showing connection status), set in `.env.local`:
+
+```env
+CONTENTFUL_SPACE_ID=your_space_id
+CONTENTFUL_ACCESS_TOKEN=your_content_delivery_api_token
+CONTENTFUL_ENVIRONMENT=master
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use the **Content Delivery API** token from Contentful → Space settings → API keys.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3001](http://localhost:3001).
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to GitHub Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The app is set up for **static export** and can be deployed to GitHub Pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Repo secrets** (Settings → Secrets and variables → Actions): add `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN` (Content Delivery API token) so the build can fetch content.
+2. **Enable Pages:** Settings → Pages → Source: **GitHub Actions**.
+3. Push to `main` (or run the workflow manually). The workflow builds the static site and deploys the `out` folder.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site will be at `https://<username>.github.io/<repo-name>/` (e.g. `https://myuser.github.io/generic-contentful-frontend/`).
