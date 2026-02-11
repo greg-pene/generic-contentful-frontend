@@ -1,0 +1,22 @@
+{
+  autoplay: true,
+  chapters: true,
+  controlBar: {
+    fullscreenToggle: false,
+  },
+  muted: true,
+  showJumpControls: true,
+  sourceTypes: [
+    'hls',
+  ],
+  transformation: [
+    {
+      effect: [
+        'volume:auto',
+      ],
+    },
+    {
+      streaming_profile: 'auto:maxres_2160p',
+    },
+  ],
+}
